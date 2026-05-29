@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Forest Carbon — Three Entry Points · Tanah Laut 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A0F0B;--paper:#F6F3EE;--sand:#EDE7DA;--rule:#C8C0B0;
+  --c1:#1C1C1C;--c1a:#3A3A3A;--c1t:#E8E4DE;
+  --c2:#1E3A28;--c2a:#2C5F3A;--c2t:#E2EFE6;
+  --c3:#8B5E00;--c3a:#C47D00;--c3t:#FBF0D8;
+  --red:#8B2020;--green:#1E4A28;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+#bar{position:fixed;top:0;left:0;height:2px;background:var(--c3a);z-index:999;transition:width .05s}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:var(--ink);display:flex;align-items:stretch}
+.nb{padding:.65rem 1.5rem;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4);border-right:1px solid #222;display:flex;align-items:center}
+nav a{padding:.65rem 1rem;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);text-decoration:none;border-right:1px solid #1A1A1A;display:flex;align-items:center;transition:color .15s}
+nav a:hover{color:#fff}
+
+/* HERO */
+#hero{background:var(--ink);padding:4rem 2rem 0}
+.hi{max-width:1160px;margin:0 auto}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:1rem}
+h1{font-family:'Libre Baskerville',serif;font-size:clamp(2.6rem,5.5vw,4.8rem);font-weight:700;line-height:.95;letter-spacing:-.02em;color:#fff;margin-bottom:1.5rem}
+h1 em{font-style:italic;color:rgba(255,255,255,.35)}
+.h-meta{display:flex;gap:2.5rem;padding:1.75rem 0 0;border-top:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+.hm-v{font-family:'Barlow Condensed',sans-serif;font-size:2rem;font-weight:800;color:#fff;line-height:1}
+.hm-l{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-top:3px}
+.hm-s{font-family:'IBM Plex Mono',monospace;font-size:9px;color:rgba(255,255,255,.15);margin-top:2px}
+
+/* HERO STRIP — 3 tabs */
+.h-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2.5rem}
+.hs{padding:1.1rem 1.5rem;border-right:1px solid rgba(255,255,255,.06);cursor:pointer;position:relative;transition:background .2s}
+.hs:last-child{border-right:none}
+.hs.act{background:rgba(255,255,255,.05)}
+.hs::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;opacity:0;transition:opacity .2s}
+.hs.act::before{opacity:1}
+.hs1::before{background:#888}
+.hs2::before{background:var(--c2a)}
+.hs3::before{background:var(--c3a)}
+.hs-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.35rem}
+.hs-title{font-family:'Libre Baskerville',serif;font-size:1rem;color:#fff;margin-bottom:.2rem}
+.hs-sub{font-size:10px;color:rgba(255,255,255,.3)}
+
+/* PANEL SECTION */
+#panels{padding:0 2rem 3rem;max-width:1160px;margin:0 auto}
+.panel{display:none}
+.panel.on{display:block}
+.panel-inner{padding:2rem 0}
+
+/* PANEL TOP BAR */
+.p-bar{height:4px;border-radius:2px;margin-bottom:1.75rem}
+
+/* PANEL GRID */
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.pg4{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+
+/* KPI */
+.kpi{border-radius:4px;padding:.75rem 1rem}
+.kpi-l{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.5;margin-bottom:4px}
+.kpi-v{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:800;line-height:1}
+.kpi-n{font-family:'IBM Plex Mono',monospace;font-size:9px;opacity:.45;margin-top:2px}
+
+/* SECTIONS */
+.s-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#999;margin-bottom:.5rem}
+.divider{height:1px;background:var(--rule);margin:1.25rem 0}
+
+/* RISK BARS */
+.risk-item{margin-bottom:.6rem}
+.ri-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:3px}
+.ri-lbl{font-weight:500}
+.ri-tag{font-family:'IBM Plex Mono',monospace;font-size:9px}
+.ri-track{height:5px;background:rgba(0,0,0,.07);border-radius:3px;overflow:hidden}
+.ri-fill{height:100%;border-radius:3px}
+
+/* TIMELINE */
+.tl-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem;font-size:10px}
+.tl-lbl{font-family:'IBM Plex Mono',monospace;width:46px;text-align:right;opacity:.4;font-size:9px;flex-shrink:0}
+.tl-track{flex:1;height:20px;background:rgba(0,0,0,.04);border-radius:3px;position:relative;overflow:hidden}
+.tl-seg{position:absolute;top:0;height:100%;border-radius:3px;display:flex;align-items:center;padding:0 7px;font-size:9px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
+.tl-note{font-size:9px;opacity:.35;width:70px;flex-shrink:0;font-family:'IBM Plex Mono',monospace}
+
+/* PC LIST */
+.pc-h{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding-bottom:.3rem;margin-bottom:.4rem;border-bottom:2px solid currentColor}
+.pc{list-style:none}
+.pc li{font-size:11px;line-height:1.55;display:flex;gap:.4rem;padding:.3rem 0;border-bottom:1px solid rgba(0,0,0,.05)}
+.pc li:last-child{border:none}
+.pc li span{font-size:9px;font-weight:700;flex-shrink:0;margin-top:3px}
+
+/* COMPARE TABLE */
+.sec-wrap{padding:2.5rem 2rem;max-width:1160px;margin:0 auto}
+.sec-bg{background:var(--sand)}
+h2{font-family:'Libre Baskerville',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;line-height:1.1;margin-bottom:.35rem}
+.sec-sub{font-size:13px;color:#666;max-width:640px;line-height:1.75;margin-bottom:1.5rem}
+.cmp{width:100%;border-collapse:collapse}
+.cmp th{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.6rem 1rem;border-bottom:2px solid var(--rule);text-align:left}
+.cmp td{padding:.55rem 1rem;border-bottom:1px solid var(--rule);font-size:11px;vertical-align:middle}
+.cmp td:first-child{font-weight:600;font-size:10px;color:#777;white-space:nowrap}
+.cmp .hl-g td{background:#EBF5EB}
+.cmp .hl-a td{background:#FBF5E5}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;padding:1px 7px;border-radius:2px;margin:1px}
+
+/* BEP CHART */
+.bep-wrap{position:relative;padding:1.5rem 0 .5rem}
+.bep-chart{display:flex;flex-direction:column;gap:.5rem}
+.bep-row{display:flex;align-items:center;gap:.75rem}
+.bep-name{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;width:110px;flex-shrink:0;text-align:right}
+.bep-track{flex:1;position:relative;height:28px;background:rgba(0,0,0,.04);border-radius:3px;overflow:hidden}
+.bep-neg{position:absolute;top:0;height:100%;border-radius:3px 0 0 3px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:9px;font-weight:600;color:rgba(255,255,255,.7);font-family:'IBM Plex Mono',monospace}
+.bep-pos{position:absolute;top:0;height:100%;border-radius:0 3px 3px 0;display:flex;align-items:center;padding-left:6px;font-size:9px;font-weight:600;color:rgba(255,255,255,.9);font-family:'IBM Plex Mono',monospace}
+.bep-zero{position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.15);z-index:2}
+.bep-yr{font-size:10px;font-family:'IBM Plex Mono',monospace;color:#888;width:80px;flex-shrink:0}
+.bep-axis{display:flex;margin-left:110px;padding-left:.75rem;margin-bottom:.25rem}
+.bep-axis span{font-family:'IBM Plex Mono',monospace;font-size:9px;color:#aaa;flex:1;text-align:center}
+
+/* ESG */
+.esg3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin:.75rem 0}
+.esg-c{background:var(--paper);padding:1.1rem 1.25rem}
+.esg-l{font-family:'Barlow Condensed',sans-serif;font-size:2.2rem;font-weight:800;line-height:1}
+.esg-t{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.35rem;margin-top:2px}
+.esg-i{font-size:11px;color:#555;line-height:1.7}
+
+/* DEAL COLS */
+.deal3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule)}
+.dc{padding:1.25rem;border-right:1px solid var(--rule)}
+.dc:last-child{border:none}
+.dc-tag{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem}
+.dc-title{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;margin-bottom:.6rem}
+.dc-body{font-size:11px;color:#555;line-height:1.75}
+
+/* DATA STRIP */
+.dstrip{display:flex;flex-wrap:wrap;gap:.35rem;padding:.75rem 2rem;background:var(--sand);border-top:1px solid var(--rule);font-family:'IBM Plex Mono',monospace;font-size:9px;color:#888}
+.dstrip span{padding:2px 7px;background:rgba(0,0,0,.04);border-radius:2px;border:1px solid var(--rule)}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.25);padding:1.5rem 2rem;font-family:'IBM Plex Mono',monospace;font-size:10px;line-height:1.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* UTIL */
+.mono{font-family:'IBM Plex Mono',monospace}
+.tag-g{color:var(--green);font-weight:600}
+.tag-r{color:var(--red)}
+.tag-a{color:var(--c3)}
+
+@media(max-width:760px){
+  .pg2,.pg3,.pg4,.h-meta,.h-strip,.esg3,.deal3{grid-template-columns:1fr}
+  .hs{border-right:none;border-bottom:1px solid rgba(255,255,255,.06)}
+  .cmp{display:block;overflow-x:auto}
+}
+
+/* GFW mini bar */
+.gfw-bar{margin:.5rem 0}
+.gfw-track{height:8px;background:rgba(0,0,0,.06);border-radius:4px;position:relative;overflow:hidden;margin-bottom:2px}
+.gfw-fill{position:absolute;top:0;height:100%;border-radius:4px}
+.gfw-label{font-size:9px;color:#888;font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<nav>
+  <div class="nb">Forest Carbon · Tanah Laut 2026</div>
+  <a href="#panels">Opsi Investasi</a>
+  <a href="#compare">Perbandingan</a>
+  <a href="#bep">Arus Kas & BEP</a>
+  <a href="#esg">ESG & Regulasi</a>
+  <a href="#deal">Deal Structure</a>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hi">
+    <div class="kicker">Investor Brief · Kabupaten Tanah Laut · Kalimantan Selatan · Mei 2026</div>
+    <h1>Forest Carbon<br><em>Three Entry Points</em></h1>
+    <div class="h-meta">
+      <div><div class="hm-v">151</div><div class="hm-l">PS Aktif Kalsel</div><div class="hm-s">SK resmi Kemenhut</div></div>
+      <div><div class="hm-v">88.901</div><div class="hm-l">Hektare total PS</div><div class="hm-s">HL + HP + HPT + HPK</div></div>
+      <div><div class="hm-v">IPL 7</div><div class="hm-l">Prioritas FOLU</div><div class="hm-s">RO7 + RO8 · Net Sink 2030</div></div>
+      <div><div class="hm-v">VM0047 v1.1</div><div class="hm-l">Metodologi Verra</div><div class="hm-s">14 Mei 2025 · ARR</div></div>
+      <div><div class="hm-v">Permenhut 6</div><div class="hm-l">Regulasi aktif</div><div class="hm-s">13 April 2026</div></div>
+    </div>
+  </div>
+
+  <!-- TAB STRIP -->
+  <div class="h-strip" id="tabs" style="max-width:1160px;margin:0 auto;margin-top:2rem">
+    <div class="hs hs1 act" onclick="show(1)" id="t1">
+      <div class="hs-tag" style="color:#888">01 · Hard · Korporat</div>
+      <div class="hs-title">PBPH Baru via SK PAPH</div>
+      <div class="hs-sub">Kontrol penuh · Horizon panjang · Modal terbesar</div>
+    </div>
+    <div class="hs hs2" onclick="show(2)" id="t2">
+      <div class="hs-tag" style="color:var(--c2a)">02 · Moderat · Volume Karbon</div>
+      <div class="hs-title">HTR Gemah Ripah + Klaster Batu Ampar</div>
+      <div class="hs-sub">Izin aktif · GFW terkonfirmasi · Return tertinggi</div>
+    </div>
+    <div class="hs hs3" onclick="show(3)" id="t3">
+      <div class="hs-tag" style="color:var(--c3a)">03 · Easy · Ready to Action</div>
+      <div class="hs-title">Gunung Birah + Klaster Panyipatan</div>
+      <div class="hs-sub">3 revenue stream · Infrastruktur ada · Cashflow Thn 1</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PANELS ═══ -->
+<div id="panels" style="background:var(--paper)">
+<div style="max-width:1160px;margin:0 auto;padding:0 2rem">
+
+<!-- PANEL 1: HARD -->
+<div class="panel on" id="p1">
+<div class="panel-inner">
+  <div class="p-bar" style="background:linear-gradient(90deg,#555,#888)"></div>
+  <div class="pg4" style="margin-bottom:1.5rem">
+    <div class="kpi" style="background:var(--c1t)"><div class="kpi-l">Jenis izin</div><div class="kpi-v" style="font-size:1.1rem">PBPH</div><div class="kpi-n">Perizinan Berusaha Pemanfaatan Hutan</div></div>
+    <div class="kpi" style="background:var(--c1t)"><div class="kpi-l">Modal awal est.</div><div class="kpi-v" style="color:var(--red)">Rp 20–50 M</div><div class="kpi-n">studi + izin + ops Thn 1–4</div></div>
+    <div class="kpi" style="background:var(--c1t)"><div class="kpi-l">Revenue pertama</div><div class="kpi-v">Thn 6–8</div><div class="kpi-n">setelah izin definitif + VCS</div></div>
+    <div class="kpi" style="background:var(--c1t)"><div class="kpi-l">Horizon investasi</div><div class="kpi-v">15–35 thn</div><div class="kpi-n">PBPH 60 tahun</div></div>
+  </div>
+
+  <div class="pg2">
+    <div>
+      <div class="s-lbl">Profil risiko</div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Regulasi & perizinan</span><span class="ri-tag" style="color:var(--red)">TINGGI</span></div><div class="ri-track"><div class="ri-fill" style="width:85%;background:var(--red)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Modal idle (tanpa revenue)</span><span class="ri-tag" style="color:var(--red)">TINGGI</span></div><div class="ri-track"><div class="ri-fill" style="width:90%;background:var(--red)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Konflik tenurial</span><span class="ri-tag" style="color:var(--c3a)">MENENGAH</span></div><div class="ri-track"><div class="ri-fill" style="width:50%;background:var(--c3a)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Double counting NDC</span><span class="ri-tag" style="color:var(--green)">RENDAH</span></div><div class="ri-track"><div class="ri-fill" style="width:20%;background:var(--green)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Ketergantungan komunitas</span><span class="ri-tag" style="color:var(--green)">RENDAH</span></div><div class="ri-track"><div class="ri-fill" style="width:15%;background:var(--green)"></div></div></div>
+
+      <div class="divider"></div>
+      <div class="s-lbl">Timeline</div>
+      <div class="tl-row"><span class="tl-lbl">Thn 1–2</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#555">Studi kelayakan + identifikasi areal PIAPS</div></div><span class="tl-note">Rp 2–5 M</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 2–4</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#444">SK PAPH → permohonan PBPH → terbit</div></div><span class="tl-note">Rp 5–15 M</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 4–6</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#333">Baseline MRV + sertifikasi VCS</div></div><span class="tl-note">Rp 5–10 M</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 6+</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#1C1C1C">Revenue karbon mulai</div></div><span class="tl-note">mulai</span></div>
+    </div>
+
+    <div>
+      <div class="pc-h" style="color:#555;border-color:#CCC">Kelebihan</div>
+      <ul class="pc">
+        <li><span style="color:var(--green)">+</span>Kontrol penuh — tidak bergantung dinamika kelompok komunitas</li>
+        <li><span style="color:var(--green)">+</span>Kredit karbon 100% milik investor, tanpa bagi hasil komunitas wajib</li>
+        <li><span style="color:var(--green)">+</span>Bebas memilih lokasi paling optimal untuk additionality maksimal</li>
+        <li><span style="color:var(--green)">+</span>Skala tidak dibatasi PIAPS — dapat dirancang >1.000 ha</li>
+      </ul>
+      <div class="pc-h" style="color:var(--red);border-color:var(--red);margin-top:.8rem">Keterbatasan</div>
+      <ul class="pc">
+        <li><span style="color:var(--red)">−</span>Rp 20–50 M idle 4–7 tahun sebelum ada revenue apapun</li>
+        <li><span style="color:var(--red)">−</span>Proses perizinan sangat panjang dan tidak ada jaminan izin terbit</li>
+        <li><span style="color:var(--red)">−</span>Kewajiban RKUPHHK, PNBP iuran tahunan, dan sistem multiusaha</li>
+        <li><span style="color:var(--red)">−</span>Tidak ada dukungan KBR/RHL dari pemerintah</li>
+      </ul>
+      <div class="divider"></div>
+      <div style="padding:.75rem;background:var(--c1t);border-radius:3px;font-size:11px;line-height:1.65;border-left:3px solid #999"><strong>Cocok untuk:</strong> Investor korporat dengan horizon 15+ tahun yang ingin memiliki aset kehutanan permanen dengan kontrol penuh. Relevan jika dikombinasikan dengan bisnis kayu atau HHBK jangka panjang.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PANEL 2: MODERAT -->
+<div class="panel" id="p2">
+<div class="panel-inner">
+  <div class="p-bar" style="background:linear-gradient(90deg,var(--c2),var(--c2a))"></div>
+
+  <!-- GFW DATA -->
+  <div style="background:var(--c2);border-radius:4px;padding:1rem 1.25rem;margin-bottom:1.25rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:rgba(255,255,255,.3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem">GFW aktual · AOI 639b4df680061f001b255b33 · 2001–2025 · Demplot 10 ha PUP</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:.75rem">
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:#FDA9A9;line-height:1">+11.744</div><div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:2px">MgCO₂e gross emisi kumulatif</div></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:#9AFFA5;line-height:1">-5.975</div><div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:2px">MgCO₂e gross serapan kumulatif</div></div>
+      <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:800;color:#FFD080;line-height:1">+24,0</div><div style="font-size:9px;color:rgba(255,255,255,.35);margin-top:2px">MgCO₂e/ha/thn net emitter baseline</div></div>
+    </div>
+    <div class="gfw-bar"><div class="gfw-label">Emisi (100%)</div><div class="gfw-track"><div class="gfw-fill" style="width:100%;background:rgba(200,80,80,.7)"></div></div></div>
+    <div class="gfw-bar"><div class="gfw-label">Serapan (50,8%)</div><div class="gfw-track"><div class="gfw-fill" style="width:50.8%;background:rgba(80,200,100,.7)"></div></div></div>
+    <div class="gfw-bar"><div class="gfw-label">Net flux emitter → additionality kuat</div><div class="gfw-track"><div class="gfw-fill" style="width:49.1%;background:rgba(200,150,50,.7)"></div></div></div>
+  </div>
+
+  <div class="pg4" style="margin-bottom:1.5rem">
+    <div class="kpi" style="background:var(--c2t)"><div class="kpi-l">Luas pilot</div><div class="kpi-v" style="color:var(--c2)">500 ha</div><div class="kpi-n">SK definitif · Batu Ampar</div></div>
+    <div class="kpi" style="background:var(--c2t)"><div class="kpi-l">Modal fully-loaded</div><div class="kpi-v" style="color:var(--red)">Rp 5,49 M</div><div class="kpi-n">incl. aset tetap</div></div>
+    <div class="kpi" style="background:var(--c2t)"><div class="kpi-l">Net investor/thn</div><div class="kpi-v" style="color:var(--c2)">Rp 691 jt</div><div class="kpi-n">ab Thn 3 · @$14 CCB</div></div>
+    <div class="kpi" style="background:var(--c2t)"><div class="kpi-l">BEP (fully-loaded)</div><div class="kpi-v">Thn 10</div><div class="kpi-n">Non RU RHL · bersih</div></div>
+  </div>
+
+  <div class="pg2">
+    <div>
+      <div class="s-lbl">Profil risiko</div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Additionality baseline (GFW)</span><span class="ri-tag" style="color:var(--green)">SANGAT KUAT</span></div><div class="ri-track"><div class="ri-fill" style="width:10%;background:var(--green)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Double counting NDC</span><span class="ri-tag" style="color:var(--green)">RENDAH · Non RU RHL</span></div><div class="ri-track"><div class="ri-fill" style="width:15%;background:var(--green)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Modal idle Thn 1–2</span><span class="ri-tag" style="color:var(--c3a)">MENENGAH</span></div><div class="ri-track"><div class="ri-fill" style="width:50%;background:var(--c3a)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Sertifikasi Verra 18–24 bln</span><span class="ri-tag" style="color:var(--c3a)">MENENGAH</span></div><div class="ri-track"><div class="ri-fill" style="width:50%;background:var(--c3a)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Harga VCM tanpa CCB label</span><span class="ri-tag" style="color:var(--red)">WAJIB CCB</span></div><div class="ri-track"><div class="ri-fill" style="width:70%;background:var(--red)"></div></div></div>
+
+      <div class="divider"></div>
+      <div class="s-lbl">Timeline</div>
+      <div class="tl-row"><span class="tl-lbl">Thn 1</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:var(--c2a)">MoU + DPP Kemenhut + silvikultur</div></div><span class="tl-note">Rp 235 jt</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 1–2</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#2C5F3A">Penanaman 500 ha + PDD + CCB</div></div><span class="tl-note">Rp 4 M</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 2</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#1E3A28">Validasi VVB + Verra registry</div></div><span class="tl-note">Rp 505 jt</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 3+</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#0A2010">Revenue karbon Rp 691 jt/thn</div></div><span class="tl-note">BEP Thn 10</span></div>
+    </div>
+
+    <div>
+      <div class="s-lbl">Tutupan lahan aktual — PS_FOLU_Kritis.csv</div>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:.75rem">
+        <thead><tr><th style="text-align:left;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">Tutupan</th><th style="font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">KET</th><th style="text-align:right;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">Ha</th></tr></thead>
+        <tbody>
+          <tr style="background:#EBF5EB"><td style="padding:.4rem .5rem;font-weight:600">Hutan Tanaman</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#d0f0d0;color:#1A4A1A">Non RU</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">175,96</td></tr>
+          <tr><td style="padding:.4rem .5rem">Semak Belukar</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#f0e8d0;color:#5A3A0A">Non RU</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">238,82</td></tr>
+          <tr><td style="padding:.4rem .5rem">PLKS</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#f0e8d0;color:#5A3A0A">Non RU</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">75,38</td></tr>
+          <tr><td style="padding:.4rem .5rem">Tanah Terbuka</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#f0e8d0;color:#5A3A0A">Non RU</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">9,13</td></tr>
+          <tr style="font-weight:600;background:var(--sand)"><td style="padding:.4rem .5rem;border-top:1px solid var(--rule)">Total</td><td style="padding:.4rem .5rem;border-top:1px solid var(--rule);text-align:center;font-size:10px;color:var(--green)">Semua Non RU RHL</td><td style="padding:.4rem .5rem;border-top:1px solid var(--rule);text-align:right;font-family:'IBM Plex Mono',monospace">499,30</td></tr>
+        </tbody>
+      </table>
+
+      <div class="pc-h" style="color:var(--c2);border-color:var(--c2)">Kelebihan</div>
+      <ul class="pc">
+        <li><span style="color:var(--green)">+</span>Volume kredit tertinggi — 12.000 tCO₂e/thn pilot, 52.000 tCO₂e/thn klaster penuh</li>
+        <li><span style="color:var(--green)">+</span>Non RU RHL — kredit paling bersih dari klaim NDC, tanpa coordination agreement</li>
+        <li><span style="color:var(--green)">+</span>Demplot 10 ha (PUP) aktif — menghemat biaya baseline Rp 1–2 M</li>
+      </ul>
+      <div class="pc-h" style="color:var(--red);border-color:var(--red);margin-top:.6rem">Keterbatasan</div>
+      <ul class="pc">
+        <li><span style="color:var(--red)">−</span>Single revenue stream — bergantung penuh pada pasar karbon</li>
+        <li><span style="color:var(--red)">−</span>Dua tahun modal idle selama proses sertifikasi Verra</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- PANEL 3: EASY -->
+<div class="panel" id="p3">
+<div class="panel-inner">
+  <div class="p-bar" style="background:linear-gradient(90deg,var(--c3),var(--c3a))"></div>
+
+  <!-- 3 STREAM -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem">
+    <div style="background:var(--c3t);border-radius:4px;padding:.85rem;text-align:center;border-top:3px solid var(--c3a)">
+      <div style="font-size:1.5rem;margin-bottom:4px">⛰️</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c3)">Ekowisata</div>
+      <div style="font-size:10px;color:#777;margin-top:3px;line-height:1.5">Jadesta Kemenparekraf · Dinas Pariwisata Tanah Laut · 31 km dari Pelaihari · jalan aspal</div>
+    </div>
+    <div style="background:var(--c3t);border-radius:4px;padding:.85rem;text-align:center;border-top:3px solid var(--c3a)">
+      <div style="font-size:1.5rem;margin-bottom:4px">🍯</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c3)">HHBK Premium</div>
+      <div style="font-size:10px;color:#777;margin-top:3px;line-height:1.5">Madu Kelulut · Kopi · Durian · Alpukat · 4 KUPS aktif</div>
+    </div>
+    <div style="background:var(--c3t);border-radius:4px;padding:.85rem;text-align:center;border-top:3px solid var(--c3a)">
+      <div style="font-size:1.5rem;margin-bottom:4px">🌳</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c3)">Karbon CCB</div>
+      <div style="font-size:10px;color:#777;margin-top:3px;line-height:1.5">Non-SPE GRK · VM0047 ARR · CCB Gold target · $17–20/tCO₂e</div>
+    </div>
+  </div>
+
+  <div class="pg4" style="margin-bottom:1.5rem">
+    <div class="kpi" style="background:var(--c3t)"><div class="kpi-l">Luas HKm</div><div class="kpi-v" style="color:var(--c3)">250 ha</div><div class="kpi-n">HL · SK definitif</div></div>
+    <div class="kpi" style="background:var(--c3t)"><div class="kpi-l">Modal est.</div><div class="kpi-v" style="color:var(--red)">Rp 1,5–3 M</div><div class="kpi-n">ekowisata + karbon Thn 1</div></div>
+    <div class="kpi" style="background:var(--c3t)"><div class="kpi-l">Dukungan negara</div><div class="kpi-v" style="color:var(--green)">~Rp 280 jt</div><div class="kpi-n">KBR BPDAS · bibit gratis</div></div>
+    <div class="kpi" style="background:var(--c3t)"><div class="kpi-l">Revenue pertama</div><div class="kpi-v" style="color:var(--c3)">Thn 1</div><div class="kpi-n">ekowisata + HHBK</div></div>
+  </div>
+
+  <div class="pg2">
+    <div>
+      <div class="s-lbl">Profil risiko</div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Cashflow negatif</span><span class="ri-tag" style="color:var(--green)">RENDAH · ekowisata Thn 1</span></div><div class="ri-track"><div class="ri-fill" style="width:15%;background:var(--green)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Komunitas aktif</span><span class="ri-tag" style="color:var(--green)">RENDAH · 4 KUPS siap</span></div><div class="ri-track"><div class="ri-fill" style="width:15%;background:var(--green)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Double counting NDC</span><span class="ri-tag" style="color:var(--c3a)">MENENGAH · CA wajib</span></div><div class="ri-track"><div class="ri-fill" style="width:40%;background:var(--c3a)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Volume kredit karbon kecil</span><span class="ri-tag" style="color:var(--c3a)">MENENGAH · perlu agregasi</span></div><div class="ri-track"><div class="ri-fill" style="width:40%;background:var(--c3a)"></div></div></div>
+      <div class="risk-item"><div class="ri-row"><span class="ri-lbl">Threatened baseline</span><span class="ri-tag" style="color:var(--green)">TERDOKUMENTASI CSV FOLU</span></div><div class="ri-track"><div class="ri-fill" style="width:10%;background:var(--green)"></div></div></div>
+
+      <div class="divider"></div>
+      <div class="s-lbl">Timeline — cashflow positif paling awal</div>
+      <div class="tl-row"><span class="tl-lbl">Thn 1</span><div class="tl-track"><div class="tl-seg" style="left:0;width:45%;background:var(--c3a)">Upgrade ekowisata</div><div class="tl-seg" style="left:47%;width:50%;background:rgba(196,125,0,.4);color:#555">Proses VCS</div></div><span class="tl-note">Rp 300–600 jt</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 1+</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#C47D00">Ekowisata revenue</div></div><span class="tl-note">mulai</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 1+</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#8B5E00">HHBK revenue</div></div><span class="tl-note">mulai</span></div>
+      <div class="tl-row"><span class="tl-lbl">Thn 3+</span><div class="tl-track"><div class="tl-seg" style="width:100%;background:#4A3000">Karbon CCB Gold revenue</div></div><span class="tl-note">$17–20</span></div>
+    </div>
+
+    <div>
+      <div class="s-lbl">Data aktual — PS_FOLU_Kritis.csv</div>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:.75rem">
+        <thead><tr><th style="text-align:left;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">Tutupan</th><th style="font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">Kritis</th><th style="font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">KET</th><th style="text-align:right;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;padding:.4rem .5rem;border-bottom:1px solid var(--rule)">Ha</th></tr></thead>
+        <tbody>
+          <tr style="background:#FFF0E8"><td style="padding:.4rem .5rem;font-weight:600">Semak Belukar</td><td style="padding:.4rem .5rem;color:var(--red);font-size:10px">Sangat Kritis</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#FFE8D0;color:#7A3A0A">RU RHL</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:600">234,30</td></tr>
+          <tr><td style="padding:.4rem .5rem">Semak Belukar</td><td style="padding:.4rem .5rem;color:var(--c3);font-size:10px">Pot. Kritis</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#FFE8D0;color:#7A3A0A">RU RHL</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">7,70</td></tr>
+          <tr><td style="padding:.4rem .5rem">Semak Belukar</td><td style="padding:.4rem .5rem;color:var(--red);font-size:10px">Sangat Kritis</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#f0e8d0;color:#5A3A0A">Non RU</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">6,00</td></tr>
+          <tr><td style="padding:.4rem .5rem">Perkebunan</td><td style="padding:.4rem .5rem;color:var(--red);font-size:10px">Kritis</td><td style="padding:.4rem .5rem;text-align:center"><span class="pill" style="background:#f0e8d0;color:#5A3A0A">Non RU</span></td><td style="padding:.4rem .5rem;text-align:right;font-family:'IBM Plex Mono',monospace">0,01</td></tr>
+          <tr style="font-weight:600;background:var(--sand)"><td style="padding:.4rem .5rem;border-top:1px solid var(--rule)">Total</td><td style="padding:.4rem .5rem;border-top:1px solid var(--rule);font-size:10px;color:var(--red)">Sangat Kritis dominan</td><td style="padding:.4rem .5rem;border-top:1px solid var(--rule);text-align:center;font-size:10px;color:var(--c3)">RU RHL: 242 ha</td><td style="padding:.4rem .5rem;border-top:1px solid var(--rule);text-align:right;font-family:'IBM Plex Mono',monospace">250,52</td></tr>
+        </tbody>
+      </table>
+
+      <div class="pc-h" style="color:var(--c3);border-color:var(--c3)">Kelebihan</div>
+      <ul class="pc">
+        <li><span style="color:var(--green)">+</span>Revenue Thn 1 — infrastruktur jalan aspal, parkir, traktor sudah ada</li>
+        <li><span style="color:var(--green)">+</span>Jadesta Kemenparekraf + Dinas Pariwisata Tanah Laut endorsement sejak 2017</li>
+        <li><span style="color:var(--green)">+</span>RU RHL 242 ha → bibit KBR BPDAS ~Rp 280 jt gratis</li>
+        <li><span style="color:var(--green)">+</span>4 KUPS aktif — CCB Gold Standard ready</li>
+        <li><span style="color:var(--green)">+</span>Dirjen PSKL hadir langsung Agustus 2023</li>
+      </ul>
+      <div class="pc-h" style="color:var(--red);border-color:var(--red);margin-top:.6rem">Keterbatasan</div>
+      <ul class="pc">
+        <li><span style="color:var(--red)">−</span>Volume kredit karbon kecil — perlu agregasi klaster Panyipatan</li>
+        <li><span style="color:var(--red)">−</span>RU RHL memerlukan Coordination Agreement KPH (anti double counting)</li>
+        <li><span style="color:var(--red)">−</span>Topografi curam 86% >26% — MRV lapangan butuh drone LiDAR</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+</div><!-- /panels inner -->
+</div><!-- /panels -->
+
+<!-- ═══ PERBANDINGAN ═══ -->
+<div class="sec-bg" id="compare">
+<div class="sec-wrap">
+  <div class="kicker" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;margin-bottom:.4rem">Matriks Keputusan</div>
+  <h2>Perbandingan langsung</h2>
+  <div class="sec-sub">Semua angka berbasis data terverifikasi: GFW CSV, PS_data_SK_Kalsel.csv, PS_FOLU_Kritis.csv, Permenhut 6/2026, VM0047 v1.1.</div>
+  <div style="overflow-x:auto">
+  <table class="cmp">
+    <thead>
+      <tr>
+        <th style="min-width:140px">Parameter</th>
+        <th style="background:var(--c1t);min-width:170px">01 · HARD<br>PBPH Baru</th>
+        <th style="background:var(--c2t);min-width:170px">02 · MODERAT<br>HTR Gemah Ripah</th>
+        <th style="background:var(--c3t);min-width:170px">03 · EASY<br>Gunung Birah</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Jenis izin</td><td>PBPH (korporat)</td><td>PPHTR · HTR</td><td>PPHKm · HKm</td></tr>
+      <tr><td>Luas pilot</td><td>Desain sendiri</td><td><strong>500 ha</strong></td><td><strong>250 ha</strong></td></tr>
+      <tr><td>Klaster total</td><td>Fleksibel</td><td><strong>2.192 ha</strong> · 4 HTR</td><td><strong>927 ha</strong> · 4 PS</td></tr>
+      <tr><td>Fungsi kawasan</td><td>HP / HPT</td><td>HP</td><td>HL</td></tr>
+      <tr><td>Status RO FOLU</td><td>Di luar RO</td><td>RO7 · IPL 7</td><td>RO8 · IPL 7</td></tr>
+      <tr><td>Status RU/Non RU</td><td>n/a</td><td><span class="pill" style="background:#d0f0d0;color:#1A4A1A">Non RU RHL bersih</span></td><td><span class="pill" style="background:#FFE8D0;color:#7A3A0A">RU RHL 242 ha</span></td></tr>
+      <tr><td>GFW net flux</td><td>Belum ada</td><td><span class="pill" style="background:#FFE0E0;color:#7A1A1A">+24 MgCO₂/ha/thn EMITTER</span></td><td><span class="pill" style="background:#E0EAF4;color:#1A3A5A">-110 tCO₂/thn SINK</span></td></tr>
+      <tr class="hl-g"><td>Additionality</td><td>Tergantung lokasi</td><td><strong>Sangat kuat</strong> · GFW terkonfirmasi</td><td><strong>Kuat</strong> · 234 ha Sangat Kritis</td></tr>
+      <tr><td>Metodologi VCS</td><td>VM0015 / IFM</td><td>VM0047 ARR area-based</td><td>VM0047 ARR enhancement</td></tr>
+      <tr class="hl-g"><td>Kredit/thn (pilot)</td><td>Tergantung kondisi</td><td><strong>12.000 tCO₂e</strong></td><td>±600 tCO₂e</td></tr>
+      <tr><td>Harga VCM target</td><td>$12–18/tCO₂e</td><td>$14/tCO₂e · CCB</td><td><strong>$17–20/tCO₂e</strong> · CCB Gold</td></tr>
+      <tr class="hl-a"><td>Modal awal</td><td><strong>Rp 20–50 M</strong></td><td><strong>Rp 5,49 M</strong></td><td><strong>Rp 1,5–3 M</strong></td></tr>
+      <tr><td>Revenue pertama</td><td>Thn 6–8</td><td>Thn 3 (karbon)</td><td><strong>Thn 1</strong> (ekowisata)</td></tr>
+      <tr><td>BEP</td><td>Thn 12–20</td><td>Thn 10</td><td><strong>Thn 5–7</strong> (mixed)</td></tr>
+      <tr><td>Revenue stream</td><td>Karbon saja</td><td>Karbon + MPTS</td><td><strong>Karbon + Wisata + HHBK</strong></td></tr>
+      <tr class="hl-g"><td>Dukungan negara</td><td>Tidak ada</td><td>Minimal</td><td><strong>~Rp 280 jt KBR BPDAS</strong></td></tr>
+      <tr><td>Double counting</td><td>Rendah</td><td><strong>Rendah</strong> · Non RU bersih</td><td>Menengah · CA diperlukan</td></tr>
+      <tr><td>Posisi investor</td><td>Owner + operator</td><td>Capital partner</td><td><strong>Strategic anchor partner</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+</div>
+
+<!-- ═══ BEP CHART SIMPLE ═══ -->
+<div id="bep">
+<div class="sec-wrap">
+  <div class="kicker" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;margin-bottom:.4rem">Arus Kas Kumulatif</div>
+  <h2>Break-Even Point — visualisasi sederhana</h2>
+  <div class="sec-sub">Skala relatif · titik kiri = modal awal (negatif) · titik kanan = kumulatif positif · BEP = garis tengah nol</div>
+
+  <div class="bep-wrap">
+    <!-- Axis labels -->
+    <div class="bep-axis">
+      <span>Thn 1</span><span>Thn 3</span><span>Thn 5</span><span>Thn 7</span><span>Thn 8</span><span>BEP</span><span>Thn 10+</span>
+    </div>
+
+    <div class="bep-chart">
+      <!-- HARD -->
+      <div class="bep-row">
+        <div class="bep-name" style="color:#555">01 · Hard</div>
+        <div class="bep-track">
+          <div class="bep-zero" style="left:70%"></div>
+          <div class="bep-neg" style="left:0;width:70%;background:linear-gradient(90deg,#2A2A2A,#555)">Rp 20–50 M · idle 6+ tahun</div>
+          <div class="bep-pos" style="left:70%;right:0;background:#888">BEP ~Thn 15–20</div>
+        </div>
+        <div class="bep-yr" style="color:#888">Thn 15–20</div>
+      </div>
+
+      <!-- MODERAT -->
+      <div class="bep-row">
+        <div class="bep-name" style="color:var(--c2)">02 · Moderat</div>
+        <div class="bep-track">
+          <div class="bep-zero" style="left:57%"></div>
+          <div class="bep-neg" style="left:0;width:57%;background:linear-gradient(90deg,var(--c2),#2C5F3A)">Rp 5,49 M · idle Thn 1–2 · revenue Thn 3</div>
+          <div class="bep-pos" style="left:57%;right:0;background:var(--c2a)">+Rp 691 jt/thn</div>
+        </div>
+        <div class="bep-yr" style="color:var(--c2a)">Thn 10</div>
+      </div>
+
+      <!-- EASY -->
+      <div class="bep-row">
+        <div class="bep-name" style="color:var(--c3)">03 · Easy</div>
+        <div class="bep-track">
+          <div class="bep-zero" style="left:38%"></div>
+          <div class="bep-neg" style="left:0;width:38%;background:linear-gradient(90deg,var(--c3),#C47D00)">Rp 1,5–3 M · revenue Thn 1</div>
+          <div class="bep-pos" style="left:38%;right:0;background:var(--c3a)">3 stream · BEP lebih awal</div>
+        </div>
+        <div class="bep-yr" style="color:var(--c3a)">Thn 5–7</div>
+      </div>
+    </div>
+
+    <!-- Legend note -->
+    <div style="margin-top:1rem;display:flex;gap:1.25rem;font-size:10px;color:#888;font-family:'IBM Plex Mono',monospace;flex-wrap:wrap">
+      <span>■ Zona merugi (modal belum kembali)</span>
+      <span>■ Zona profit (modal sudah kembali)</span>
+      <span>| Garis BEP</span>
+      <span>· Proporsi relatif, bukan skala absolut</span>
+    </div>
+  </div>
+
+  <!-- CASHFLOW TABLE SIMPLE -->
+  <div style="margin-top:1.5rem">
+    <div class="kicker" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;margin-bottom:.6rem">Arus kas detail — Opsi 02 Moderat (data paling lengkap)</div>
+    <div style="overflow-x:auto">
+    <table style="width:100%;border-collapse:collapse;font-size:11px">
+      <thead><tr style="background:var(--c2);color:#fff">
+        <th style="padding:.5rem .75rem;text-align:left;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Tahun</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Kredit tCO₂e</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Gross rev</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">PNBP 10%</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Bagi KUPS 35%</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Opex total</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Net investor</th>
+        <th style="padding:.5rem .75rem;text-align:right;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Kumulatif</th>
+      </tr></thead>
+      <tbody>
+        <tr style="color:var(--red);background:#FFF5F5"><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 1</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.748</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-2.748</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-2.748</td></tr>
+        <tr style="color:var(--red);background:#FFF5F5"><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 2</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">—</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.748</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-2.748</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-5.496</td></tr>
+        <tr style="border-top:2px solid var(--c2)"><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 3</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">12.000</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.733</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">273</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">957</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">812</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--green)">+691</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-4.805</td></tr>
+        <tr><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 5</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">12.000</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.733</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">273</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">957</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">812</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--green)">+691</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-3.423</td></tr>
+        <tr><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 7</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">12.000</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.733</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">273</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">957</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">812</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--green)">+691</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-2.042</td></tr>
+        <tr><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 9</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">12.000</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.733</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">273</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">957</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">812</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--green)">+691</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">-661</td></tr>
+        <tr style="background:#EBF5EB;font-weight:700"><td style="padding:.5rem .75rem;font-family:'IBM Plex Mono',monospace">★ Thn 10 BEP</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">12.000</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.733</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">273</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">957</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">812</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--green)">+691</td><td style="padding:.5rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace;color:var(--green)">+29</td></tr>
+        <tr style="color:var(--green)"><td style="padding:.45rem .75rem;font-family:'IBM Plex Mono',monospace">Thn 11+</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">12.000</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">2.733</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">273</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">957</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">737*</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">+766</td><td style="padding:.45rem .75rem;text-align:right;font-family:'IBM Plex Mono',monospace">Tumbuh</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div style="font-size:10px;color:#999;margin-top:.4rem;font-family:'IBM Plex Mono',monospace">*Thn 11: penyusutan aset selesai · @$14/tCO₂e VCM CCB · PNBP 10% · bagi KUPS 35% · Kurs Rp 16.250/USD · Semua angka Rp juta</div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ ESG & REGULASI ═══ -->
+<div class="sec-bg" id="esg">
+<div class="sec-wrap">
+  <div class="kicker" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;margin-bottom:.4rem">Untuk Investor Korporat</div>
+  <h2>ESG reporting & posisi regulasi</h2>
+  <div class="sec-sub">Apa yang dapat dilaporkan dalam Sustainability Report ke OJK (POJK 51/2017 · SEOJK 16/2021) — dan batasan yang perlu diperhatikan.</div>
+
+  <div class="esg3">
+    <div class="esg-c"><div class="esg-l" style="color:#2C7A2C">E</div><div class="esg-t" style="color:#2C7A2C">Environmental</div><div class="esg-i">✓ Rehabilitasi 750+ ha lahan kritis Tanah Laut<br>✓ Proyek dalam RO7 + RO8 FOLU Net Sink 2030<br>✓ Kredit karbon terverifikasi Verra VCS + CCB<br>✓ Perlindungan 234 ha Sangat Kritis DAS Tabanio<br>✗ Tidak dapat diklaim sebagai offset operasional</div></div>
+    <div class="esg-c"><div class="esg-l" style="color:#1A4A8A">S</div><div class="esg-t" style="color:#1A4A8A">Social</div><div class="esg-i">✓ Pemberdayaan 6+ kelompok PS (GRI 413)<br>✓ 4 KUPS aktif · CCB Standard Social component<br>✓ Desa Wisata Kemenparekraf · income masyarakat<br>✓ Bagi hasil wajib 35–40% ke KUPS<br>✓ Dirjen PSKL endorsement Agustus 2023</div></div>
+    <div class="esg-c"><div class="esg-l" style="color:#7A4C0A">G</div><div class="esg-t" style="color:#7A4C0A">Governance</div><div class="esg-i">✓ Struktur SPV transparan<br>✓ Corresponding Adjustment Permenhut 6 Ps.25–27<br>✓ Coordination Agreement anti-double-counting<br>✓ Audit VVB terakreditasi + Verra registry publik<br>✓ POJK 51/2017 + SEOJK 16/2021 compliant</div></div>
+  </div>
+
+  <div style="background:var(--ink);color:#fff;padding:1.1rem 1.4rem;border-radius:3px;font-size:11px;line-height:1.8;margin-top:.5rem">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);display:block;margin-bottom:.4rem">Formulasi ESG yang aman untuk Laporan Keberlanjutan</span>
+    <em style="color:rgba(255,255,255,.65)">"Pada tahun 2026, Perseroan berpartisipasi sebagai mitra investasi dalam proyek rehabilitasi hutan berbasis Perhutanan Sosial seluas 750+ ha di Kabupaten Tanah Laut, Kalimantan Selatan — dalam Rencana Operasional FOLU Net Sink 2030 (RO7+RO8, IPL 7). Proyek melibatkan 6+ kelompok pengelola aktif dengan tujuan menghasilkan kredit karbon Non-SPE GRK terverifikasi Verra VCS + CCB untuk pasar internasional."</em>
+  </div>
+</div>
+</div>
+
+<!-- ═══ DEAL STRUCTURE ═══ -->
+<div id="deal">
+<div class="sec-wrap">
+  <div class="kicker" style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#aaa;margin-bottom:.4rem">Struktur Kerja Sama</div>
+  <h2>Posisi investor per opsi</h2>
+  <div class="sec-sub">Tiga model partisipasi — dapat dikombinasikan atau dipilih satu sesuai profil investasi.</div>
+
+  <div class="deal3" style="margin-bottom:1.5rem">
+    <div class="dc"><div class="dc-tag" style="color:#888">01 · Hard</div><div class="dc-title">Owner + Operator</div><div class="dc-body">Investor mendirikan entitas PBPH — memiliki izin secara langsung. Bagi hasil komunitas tidak diwajibkan seperti di PS. Modal dan risiko tertinggi, kontrol dan margin terbesar.<div class="divider" style="margin:.75rem 0"></div><span style="font-size:10px;color:#999">→ Bagi hasil komunitas: 0% wajib (berbeda dari PS)<br>→ PNBP: 10% per transaksi<br>→ Jangka waktu: PBPH 60 tahun</span></div></div>
+    <div class="dc" style="background:#F8FAF8"><div class="dc-tag" style="color:var(--c2a)">02 · Moderat</div><div class="dc-title">Capital Partner</div><div class="dc-body">Investor masuk melalui SPV — menyediakan modal, menerima return dari penjualan Non-SPE GRK ke buyer internasional. Tidak perlu terlibat operasional harian.<div class="divider" style="margin:.75rem 0"></div><span style="font-size:10px;color:#999">→ Bagi hasil komunitas: 35–40% wajib (Permenhut 6)<br>→ Return investor: 25–35% gross revenue<br>→ Jangka waktu: IUPHHK-HTR 35 tahun</span></div></div>
+    <div class="dc" style="background:#FDFAF3"><div class="dc-tag" style="color:var(--c3a)">03 · Easy</div><div class="dc-title">Strategic Anchor Partner</div><div class="dc-body">Investor mendanai infrastruktur ekowisata dan menjadi offtaker atau penghubung buyer internasional kredit CCB Gold. ESG narrative terkuat dengan modal terkecil.<div class="divider" style="margin:.75rem 0"></div><span style="font-size:10px;color:#999">→ Modal infrastruktur wisata: Rp 500 jt–1,5 M<br>→ Offtaker pre-deal: diskon 15–20% dari harga pasar<br>→ Jangka waktu: IUPHKm 35 tahun</span></div></div>
+  </div>
+
+  <!-- 4 PERTANYAAN -->
+  <div style="background:var(--ink);padding:1.25rem;border-radius:3px;margin-bottom:1.5rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.25);margin-bottom:.75rem">Klarifikasi yang diperlukan sebelum term sheet</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem">
+      <div style="padding:.65rem .85rem;background:rgba(255,255,255,.04);border-radius:2px;border-left:2px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.5);line-height:1.6"><strong style="color:rgba(255,255,255,.7);display:block;margin-bottom:2px;font-size:10px">Q1 — Tujuan investasi</strong>Return finansial murni, atau kredit untuk offset emisi entitas investor?</div>
+      <div style="padding:.65rem .85rem;background:rgba(255,255,255,.04);border-radius:2px;border-left:2px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.5);line-height:1.6"><strong style="color:rgba(255,255,255,.7);display:block;margin-bottom:2px;font-size:10px">Q2 — Eksposur publik</strong>Nama entitas investor tercantum dalam dokumen PDD Verra registry yang bersifat publik?</div>
+      <div style="padding:.65rem .85rem;background:rgba(255,255,255,.04);border-radius:2px;border-left:2px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.5);line-height:1.6"><strong style="color:rgba(255,255,255,.7);display:block;margin-bottom:2px;font-size:10px">Q3 — Target pasar kredit</strong>Singapore carbon tax (perlu Corresponding Adjustment) atau IDX Carbon domestik?</div>
+      <div style="padding:.65rem .85rem;background:rgba(255,255,255,.04);border-radius:2px;border-left:2px solid rgba(255,255,255,.08);font-size:11px;color:rgba(255,255,255,.5);line-height:1.6"><strong style="color:rgba(255,255,255,.7);display:block;margin-bottom:2px;font-size:10px">Q4 — Independensi komitmen</strong>Komitmen berdiri sendiri — tidak contingent pada kondisi bisnis lain di luar proyek?</div>
+    </div>
+  </div>
+
+  <!-- LANGKAH 30 HARI -->
+  <div style="border:1px solid var(--rule);padding:1.1rem">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#aaa;margin-bottom:.85rem">30 hari pertama — per opsi yang dipilih</div>
+    <div class="deal3" style="border:none;gap:0">
+      <div style="padding-right:1.25rem;border-right:1px solid var(--rule)"><div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#888;margin-bottom:.5rem">Hard</div><div style="font-size:11px;color:#555;line-height:1.75">1. Identifikasi areal dalam PIAPS bersama KPH Tanah Laut<br>2. Studi kelayakan awal (desk study + ground check)<br>3. Konsultasi BPHP Wilayah IX — alur SK PAPH<br>4. Struktur entitas hukum PBPH</div></div>
+      <div style="padding:0 1.25rem;border-right:1px solid var(--rule)"><div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c2a);margin-bottom:.5rem">Moderat</div><div style="font-size:11px;color:#555;line-height:1.75">1. Konfirmasi NO_SK Kop. Gemah Ripah ke KPH Tanah Laut<br>2. MoU investor–SPV–Koperasi Gemah Ripah<br>3. Pencatatan DPP ke Kemenhut (Permenhut 6 Ps.20–24)<br>4. Engagement VVB untuk mulai proses validasi</div></div>
+      <div style="padding-left:1.25rem"><div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c3a);margin-bottom:.5rem">Easy</div><div style="font-size:11px;color:#555;line-height:1.75">1. Coordination Agreement KPH Tanah Laut (anti double counting RU RHL)<br>2. Permohonan KBR BPDAS Barito untuk 234 ha Sangat Kritis<br>3. MoU investasi infrastruktur ekowisata dengan KTH Gunung Birah<br>4. Site visit investor — 2 jam dari Bandara Syamsudin Noor</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="dstrip">
+  <strong style="color:#666">Sumber data:</strong>
+  <span>PS_data_SK_Kalsel.csv · 151 PS</span>
+  <span>PS_FOLU_Kritis.csv · 1.237 baris</span>
+  <span>GFW AOI 639b4df680061f001b255b33</span>
+  <span>Permenhut 6/2026</span>
+  <span>VM0047 v1.1 Verra (14 Mei 2025)</span>
+  <span>RENOPS FOLU Net Sink 2030</span>
+  <span>RKU KTH Gunung Birah 2022</span>
+  <span>Jadesta Kemenparekraf</span>
+  <span>POJK 51/2017 · SEOJK 16/2021</span>
+</div>
+
+<footer>
+  <div>Forest Carbon Initiative · Tanah Laut, Kalimantan Selatan · Mei 2026<br>Dokumen confidential · data terverifikasi dari sumber publik yang dapat diaudit</div>
+  <div style="font-family:'Libre Baskerville',serif;font-size:.9rem;font-style:italic;color:rgba(255,255,255,.35)">Three Entry Points</div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('bar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+
+function show(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('p'+i).classList.remove('on');
+    document.getElementById('t'+i).classList.remove('act');
+  });
+  document.getElementById('p'+n).classList.add('on');
+  document.getElementById('t'+n).classList.add('act');
+  document.getElementById('panels').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
+</body>
+</html>
